@@ -1,0 +1,98 @@
+{
+  "project": "Personal Kanban Board",
+  "branchName": "ralph/kanban-board",
+  "description": "개인용 칸반 보드 - 로그인 없이 브라우저에서 바로 사용하는 최소 기능 칸반 보드. 컬럼/카드 생성, 드래그앤드롭 이동, 로컬 스토리지 저장을 지원한다.",
+  "userStories": [
+    {
+      "id": "US-001",
+      "title": "프로젝트 초기 설정",
+      "description": "As a developer, I need a React + TypeScript + Vite project set up so that I can build the kanban board on top of it.",
+      "acceptanceCriteria": [
+        "Vite + React + TypeScript 프로젝트 초기화 완료",
+        "ESLint 설정 완료 (npm run lint 실행 가능)",
+        "npm run dev로 개발 서버가 정상 구동됨",
+        "Typecheck passes"
+      ],
+      "priority": 1,
+      "passes": true,
+      "notes": ""
+    },
+    {
+      "id": "US-002",
+      "title": "기본 보드 및 컬럼 표시",
+      "description": "As a user, I want to see a board with default columns (To Do, In Progress, Done) when I open the app so that I can start working right away.",
+      "acceptanceCriteria": [
+        "앱 최초 실행 시 'To Do', 'In Progress', 'Done' 3개의 기본 컬럼이 표시됨",
+        "컬럼은 화면에 가로로 나란히 배치됨",
+        "각 컬럼 상단에 컬럼 제목과 카드 개수가 표시됨",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 2,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-003",
+      "title": "컬럼 추가",
+      "description": "As a user, I want to add a new column so that I can define my own workflow stages.",
+      "acceptanceCriteria": [
+        "보드에 '컬럼 추가' 버튼/입력창이 있음",
+        "제목을 입력하고 확인하면 새 컬럼이 보드 맨 오른쪽에 추가됨",
+        "빈 제목으로는 컬럼이 생성되지 않음",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 3,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-004",
+      "title": "카드 추가",
+      "description": "As a user, I want to add a new card to a column so that I can record a task.",
+      "acceptanceCriteria": [
+        "각 컬럼 하단에 '카드 추가' 버튼/입력창이 있음",
+        "제목을 입력하고 확인하면 해당 컬럼 맨 아래에 새 카드가 추가됨",
+        "빈 제목으로는 카드가 생성되지 않음",
+        "카드에는 제목이 표시됨",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 4,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-005",
+      "title": "드래그앤드롭으로 카드 이동",
+      "description": "As a user, I want to drag a card into another column so that I can reflect its new status.",
+      "acceptanceCriteria": [
+        "카드를 마우스로 드래그하여 다른 컬럼에 드롭하면 해당 컬럼으로 이동함",
+        "같은 컬럼 내에서 드래그하면 카드 순서가 변경됨",
+        "드래그 중 시각적 피드백(그림자, 위치 표시 등)이 제공됨",
+        "드롭 가능 영역이 아닌 곳에 놓으면 원래 위치로 되돌아감",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 5,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-006",
+      "title": "로컬 스토리지 저장/불러오기",
+      "description": "As a user, I want my board state to persist after a refresh so that I don't lose my work.",
+      "acceptanceCriteria": [
+        "컬럼/카드 추가, 카드 이동 등 모든 변경 사항이 즉시 로컬 스토리지에 저장됨",
+        "앱을 새로고침하면 마지막 저장된 상태가 그대로 복원됨",
+        "저장된 데이터가 없는 최초 실행 시 기본 컬럼(To Do/In Progress/Done)으로 초기화됨",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 6,
+      "passes": false,
+      "notes": ""
+    }
+  ]
+}

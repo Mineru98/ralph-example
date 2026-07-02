@@ -1,0 +1,17 @@
+# Ralph Progress Log
+Started: 2026년  7월  2일 목요일 18시 06분 04초 KST
+---
+
+## Codebase Patterns
+- Vite's latest scaffold (`npm create vite@latest -- --template react-ts`) now defaults to `oxlint` instead of ESLint and has no `.eslintrc`. Since the PRD explicitly requires ESLint, the oxlint devDependency/config was removed and replaced with a standard flat `eslint.config.js` (typescript-eslint + eslint-plugin-react-hooks + eslint-plugin-react-refresh).
+- When scaffolding into a non-empty repo root (this repo already had CLAUDE.md, README.md, LICENSE, prd.json, etc.), scaffold into a throwaway temp dir (`/tmp/...`) with `npm create vite@latest <tmp-dir> -- --template react-ts`, then copy only the generated app files (`src/`, `public/`, `index.html`, `vite.config.ts`, `tsconfig*.json`, `package.json`) into the repo root instead of running the scaffolder in place.
+- Quality gate for this project: `npm run lint` (eslint) and `npm run build` (`tsc -b && vite build`) must both pass before committing. `npm run dev` was smoke-tested with `nohup ... & curl localhost:PORT` then killed, since there's no test runner yet.
+
+## 2026-07-02 18:20 KST - US-001
+- Implemented: React + TypeScript + Vite project scaffold with ESLint configured.
+- Files changed: package.json, package-lock.json, eslint.config.js, tsconfig.json, tsconfig.app.json, tsconfig.node.json, vite.config.ts, index.html, src/**, public/**, .gitignore (added Vite build output, editor, and `.last-branch` ignores)
+- **Learnings for future iterations:**
+  - See "Codebase Patterns" above for the oxlint-vs-eslint and scaffold-into-tmp-dir notes.
+  - `npm run build` runs `tsc -b` first, so any TypeScript error blocks the build — use this as the typecheck gate for future stories instead of a separate `tsc --noEmit` script.
+  - No test runner is configured yet; future stories relying on automated tests will need to add one (e.g., Vitest) if required by acceptance criteria.
+---
