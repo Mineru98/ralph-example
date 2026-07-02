@@ -1,12 +1,16 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Board from './components/Board'
-import { DEFAULT_COLUMNS } from './data/defaultColumns'
+import { loadBoard, saveBoard } from './storage'
 import type { CardData, ColumnData } from './types'
 import './App.css'
 
 function App() {
-  const [columns, setColumns] = useState<ColumnData[]>(DEFAULT_COLUMNS)
+  const [columns, setColumns] = useState<ColumnData[]>(() => loadBoard())
   const [draggingCardId, setDraggingCardId] = useState<string | null>(null)
+
+  useEffect(() => {
+    saveBoard(columns)
+  }, [columns])
 
   function handleAddColumn(title: string) {
     const newColumn: ColumnData = {
