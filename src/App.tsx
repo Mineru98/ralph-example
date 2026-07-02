@@ -147,6 +147,16 @@ function App() {
     )
   }
 
+  function handleRenameColumn(columnId: string, title: string) {
+    updateCurrentBoardColumns((columns) =>
+      columns.map((column) => (column.id === columnId ? { ...column, title } : column)),
+    )
+  }
+
+  function handleDeleteColumn(columnId: string) {
+    updateCurrentBoardColumns((columns) => columns.filter((column) => column.id !== columnId))
+  }
+
   function handleSelectBoard(boardId: string) {
     setCurrentBoardId(boardId)
   }
@@ -200,6 +210,8 @@ function App() {
         onCardDragEnd={() => setDraggingCardId(null)}
         onEditCard={handleEditCard}
         onDeleteCard={handleDeleteCard}
+        onRenameColumn={handleRenameColumn}
+        onDeleteColumn={handleDeleteColumn}
       />
     </div>
   )

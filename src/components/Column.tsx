@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { DragEvent } from 'react'
+import type { DragEvent, FormEvent, KeyboardEvent } from 'react'
 import type { CardData, ColumnData } from '../types'
 import Card from './Card'
 import AddCardForm from './AddCardForm'
@@ -19,6 +19,8 @@ interface ColumnProps {
   onCardDragEnd: () => void
   onEditCard: (columnId: string, cardId: string, title: string, description: string) => void
   onDeleteCard: (columnId: string, cardId: string) => void
+  onRenameColumn: (columnId: string, title: string) => void
+  onDeleteColumn: (columnId: string) => void
 }
 
 interface DragPayload {
@@ -35,8 +37,12 @@ function Column({
   onCardDragEnd,
   onEditCard,
   onDeleteCard,
+  onRenameColumn,
+  onDeleteColumn,
 }: ColumnProps) {
   const [dropIndex, setDropIndex] = useState<number | null>(null)
+  const [isEditingTitle, setIsEditingTitle] = useState(false)
+  const [titleDraft, setTitleDraft] = useState(column.title)
 
   function handleCardDragStart(event: DragEvent<HTMLDivElement>, card: CardData) {
     event.dataTransfer.effectAllowed = 'move'
@@ -76,11 +82,66 @@ function Column({
     onMoveCard(cardId, sourceColumnId, column.id, targetIndex)
   }
 
+  function startEditingTitle() {
+    setTitleDraft(column.title)
+    setIsEditingTitle(true)
+  }
+
+  function commitTitle() {
+    const trimmed = titleDraft.trim()
+    if (trimmed && trimmed !== column.title) {
+      onRenameColumn(column.id, trimmed)
+    }
+    setIsEditingTitle(false)
+  }
+
+  function handleTitleSubmit(event: FormEvent) {
+    event.preventDefault()
+    commitTitle()
+  }
+
+  function handleTitleKeyDown(event: KeyboardEvent<HTMLInputElement>) {
+    if (event.key === 'Escape') {
+      setIsEditingTitle(false)
+    }
+  }
+
+  function handleDeleteColumn() {
+    const confirmed = window.confirm(
+      `"${column.title}" 컬럼을 삭제할까요? 포함된 모든 카드가 함께 삭제됩니다.`,
+    )
+    if (confirmed) {
+      onDeleteColumn(column.id)
+    }
+  }
+
   return (
     <div className="column">
       <div className="column-header">
-        <h2 className="column-title">{column.title}</h2>
+        {isEditingTitle ? (
+          <form className="column-title-form" onSubmit={handleTitleSubmit}>
+            <input
+              className="column-title-input"
+              value={titleDraft}
+              onChange={(event) => setTitleDraft(event.target.value)}
+              onBlur={commitTitle}
+              onKeyDown={handleTitleKeyDown}
+              autoFocus
+            />
+          </form>
+        ) : (
+          <h2 className="column-title" onClick={startEditingTitle}>
+            {column.title}
+          </h2>
+        )}
         <span className="column-count">{column.cards.length}</span>
+        <button
+          type="button"
+          className="column-delete-button"
+          onClick={handleDeleteColumn}
+        >
+          ×
+        </button>
       </div>
       <div
         className="column-cards"

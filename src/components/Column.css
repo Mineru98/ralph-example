@@ -22,6 +22,54 @@
   font-size: 16px;
   margin: 0;
   color: var(--text-h);
+  cursor: text;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.column-title:hover {
+  color: var(--accent);
+}
+
+.column-title-form {
+  flex: 1;
+  min-width: 0;
+}
+
+.column-title-input {
+  font: inherit;
+  font-size: 16px;
+  color: var(--text-h);
+  border: 1px solid var(--accent-border);
+  border-radius: 6px;
+  padding: 2px 6px;
+  background: var(--bg);
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.column-title-input:focus {
+  outline: none;
+}
+
+.column-delete-button {
+  font-size: 16px;
+  line-height: 1;
+  color: var(--text);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.column-delete-button:hover {
+  color: #e5484d;
+  background: var(--count-bg);
 }
 
 .column-count {
