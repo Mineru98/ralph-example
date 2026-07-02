@@ -17,3 +17,60 @@
   color: var(--text-h);
   word-break: break-word;
 }
+
+.card-description {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--text);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.card-editing {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  cursor: default;
+}
+
+.card-edit-title,
+.card-edit-description {
+  font: inherit;
+  font-size: 14px;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text-h);
+  box-sizing: border-box;
+  resize: vertical;
+}
+
+.card-edit-title:focus,
+.card-edit-description:focus {
+  outline: none;
+  border-color: var(--accent-border);
+}
+
+.card-edit-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.card-edit-save,
+.card-edit-cancel {
+  font: inherit;
+  font-size: 13px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-h);
+}
+
+.card-edit-save {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}

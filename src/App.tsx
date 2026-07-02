@@ -115,6 +115,28 @@ function App() {
     })
   }
 
+  function handleEditCard(
+    columnId: string,
+    cardId: string,
+    title: string,
+    description: string,
+  ) {
+    updateCurrentBoardColumns((columns) =>
+      columns.map((column) =>
+        column.id === columnId
+          ? {
+              ...column,
+              cards: column.cards.map((card) =>
+                card.id === cardId
+                  ? { ...card, title, description: description || undefined }
+                  : card,
+              ),
+            }
+          : column,
+      ),
+    )
+  }
+
   function handleSelectBoard(boardId: string) {
     setCurrentBoardId(boardId)
   }
@@ -166,6 +188,7 @@ function App() {
         onMoveCard={handleMoveCard}
         onCardDragStart={setDraggingCardId}
         onCardDragEnd={() => setDraggingCardId(null)}
+        onEditCard={handleEditCard}
       />
     </div>
   )

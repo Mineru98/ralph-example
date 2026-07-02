@@ -17,6 +17,7 @@ interface ColumnProps {
   ) => void
   onCardDragStart: (cardId: string) => void
   onCardDragEnd: () => void
+  onEditCard: (columnId: string, cardId: string, title: string, description: string) => void
 }
 
 interface DragPayload {
@@ -31,6 +32,7 @@ function Column({
   onMoveCard,
   onCardDragStart,
   onCardDragEnd,
+  onEditCard,
 }: ColumnProps) {
   const [dropIndex, setDropIndex] = useState<number | null>(null)
 
@@ -92,6 +94,7 @@ function Column({
               onDragStart={(event) => handleCardDragStart(event, card)}
               onDragEnd={handleCardDragEnd}
               onDragOver={(event) => handleCardDragOver(event, index)}
+              onEdit={(title, description) => onEditCard(column.id, card.id, title, description)}
             />
           </div>
         ))}
