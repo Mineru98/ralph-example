@@ -1,0 +1,29 @@
+.board-switcher {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.board-tab {
+  font: inherit;
+  font-size: 14px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--count-bg);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.board-tab:hover {
+  border-color: var(--accent-border);
+  color: var(--text-h);
+}
+
+.board-tab-active {
+  background: var(--accent-bg);
+  border-color: var(--accent-border);
+  color: var(--text-h);
+  font-weight: 500;
+}

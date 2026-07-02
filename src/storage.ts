@@ -17,6 +17,10 @@ function createDefaultBoard(title: string): BoardData {
   }
 }
 
+export function createBoard(title: string): BoardData {
+  return createDefaultBoard(title)
+}
+
 function migrateLegacyBoard(): BoardData[] | null {
   const raw = localStorage.getItem(LEGACY_STORAGE_KEY)
   if (!raw) {

@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import Board from './components/Board'
+import BoardSwitcher from './components/BoardSwitcher'
 import {
+  createBoard,
   loadBoards,
   loadCurrentBoardId,
   saveBoards,
@@ -11,7 +13,7 @@ import './App.css'
 
 function App() {
   const [boards, setBoards] = useState<BoardData[]>(() => loadBoards())
-  const [currentBoardId] = useState<string>(() => {
+  const [currentBoardId, setCurrentBoardId] = useState<string>(() => {
     const savedId = loadCurrentBoardId()
     const availableBoards = loadBoards()
     if (savedId && availableBoards.some((board) => board.id === savedId)) {
@@ -112,9 +114,25 @@ function App() {
     })
   }
 
+  function handleSelectBoard(boardId: string) {
+    setCurrentBoardId(boardId)
+  }
+
+  function handleAddBoard(title: string) {
+    const newBoard = createBoard(title)
+    setBoards((prev) => [...prev, newBoard])
+    setCurrentBoardId(newBoard.id)
+  }
+
   return (
     <div className="app">
       <header className="app-header">
+        <BoardSwitcher
+          boards={boards}
+          currentBoardId={currentBoardId}
+          onSelectBoard={handleSelectBoard}
+          onAddBoard={handleAddBoard}
+        />
         <h1>{currentBoard.title}</h1>
       </header>
       <Board
