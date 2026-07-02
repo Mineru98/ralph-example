@@ -37,3 +37,12 @@ Started: 2026년  7월  2일 목요일 18시 06분 04초 KST
   - `crypto.randomUUID()` (global, no import needed) is used for generating new entity ids; keep using it for new cards too.
   - Verified in browser via playwright-cli on port 5183: opened the app, clicked "+ 컬럼 추가", filled "Review", clicked "추가" — new "Review" column appeared at the rightmost position with count 0. Then reopened the form and submitted with an empty title — no column was added, form remained open. No console errors. Artifacts and dev server cleaned up after.
 ---
+
+## 2026-07-02 18:58 KST - US-004
+- Implemented: "카드 추가" inline form at the bottom of each column. Clicking "+ 카드 추가" reveals a text input with 추가/취소 buttons; submitting a non-empty (trimmed) title appends a new card to the bottom of that column's card list. Empty/whitespace-only titles are ignored (form stays open). Cards render their title in a new `Card` component inside `.column-cards`.
+- Files changed: src/components/Card.tsx (new), src/components/Card.css (new), src/components/AddCardForm.tsx (new), src/components/AddCardForm.css (new), src/components/Column.tsx (renders cards + AddCardForm, new `onAddCard` prop), src/components/Board.tsx (threads `onAddCard` prop through to Column), src/App.tsx (added `handleAddCard(columnId, title)` using `crypto.randomUUID()`, maps over `columns` state to append the card to the matching column)
+- **Learnings for future iterations:**
+  - Reused the exact same toggle-button-to-form pattern as `AddColumnForm` for `AddCardForm` (see Codebase Patterns) — this is now used twice, confirming it's the standard inline-add UI for this codebase.
+  - Card mutations follow the same top-down state pattern: `App.tsx` owns `columns` state and updates it immutably via `.map()` to find-and-update the target column, rather than mutating nested arrays in place.
+  - Verified in browser via playwright-cli on port 5183: opened the app, clicked "+ 카드 추가" under "To Do", filled "디자인 시안 검토", clicked "추가" — card appeared in the column with title text and count updated to "1". Reopened the form and submitted with an empty title — no card was added, count stayed at "1", form remained open. No console errors (only the standard React DevTools info log). Dev server and playwright artifacts cleaned up after.
+---
