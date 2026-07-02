@@ -6,6 +6,7 @@ import './App.css'
 
 function App() {
   const [columns, setColumns] = useState<ColumnData[]>(DEFAULT_COLUMNS)
+  const [draggingCardId, setDraggingCardId] = useState<string | null>(null)
 
   function handleAddColumn(title: string) {
     const newColumn: ColumnData = {
@@ -30,6 +31,52 @@ function App() {
     )
   }
 
+  function handleMoveCard(
+    cardId: string,
+    sourceColumnId: string,
+    targetColumnId: string,
+    targetIndex: number,
+  ) {
+    setColumns((prev) => {
+      const sourceColumn = prev.find((column) => column.id === sourceColumnId)
+      const card = sourceColumn?.cards.find((c) => c.id === cardId)
+      if (!card) {
+        return prev
+      }
+
+      return prev.map((column) => {
+        if (column.id === sourceColumnId && column.id === targetColumnId) {
+          const currentIndex = column.cards.findIndex((c) => c.id === cardId)
+          const withoutCard = column.cards.filter((c) => c.id !== cardId)
+          let insertIndex = targetIndex
+          if (currentIndex !== -1 && currentIndex < targetIndex) {
+            insertIndex -= 1
+          }
+          insertIndex = Math.max(0, Math.min(insertIndex, withoutCard.length))
+          const newCards = [...withoutCard]
+          newCards.splice(insertIndex, 0, card)
+          return { ...column, cards: newCards }
+        }
+
+        if (column.id === sourceColumnId) {
+          return {
+            ...column,
+            cards: column.cards.filter((c) => c.id !== cardId),
+          }
+        }
+
+        if (column.id === targetColumnId) {
+          const insertIndex = Math.max(0, Math.min(targetIndex, column.cards.length))
+          const newCards = [...column.cards]
+          newCards.splice(insertIndex, 0, card)
+          return { ...column, cards: newCards }
+        }
+
+        return column
+      })
+    })
+  }
+
   return (
     <div className="app">
       <header className="app-header">
@@ -37,8 +84,12 @@ function App() {
       </header>
       <Board
         columns={columns}
+        draggingCardId={draggingCardId}
         onAddColumn={handleAddColumn}
         onAddCard={handleAddCard}
+        onMoveCard={handleMoveCard}
+        onCardDragStart={setDraggingCardId}
+        onCardDragEnd={() => setDraggingCardId(null)}
       />
     </div>
   )

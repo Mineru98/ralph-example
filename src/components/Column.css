@@ -42,4 +42,17 @@
   flex-direction: column;
   gap: 8px;
   overflow-y: auto;
+  min-height: 8px;
+}
+
+.card-slot {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.drop-indicator {
+  height: 3px;
+  border-radius: 999px;
+  background: var(--accent);
 }
