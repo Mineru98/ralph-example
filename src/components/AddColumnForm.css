@@ -1,0 +1,68 @@
+.add-column-button {
+  flex: 0 0 280px;
+  height: 44px;
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+  align-self: flex-start;
+}
+
+.add-column-button:hover {
+  border-color: var(--accent-border);
+  color: var(--text-h);
+}
+
+.add-column-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 0 0 280px;
+  background: var(--column-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  box-sizing: border-box;
+}
+
+.add-column-input {
+  font: inherit;
+  font-size: 14px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text-h);
+  box-sizing: border-box;
+}
+
+.add-column-input:focus {
+  outline: none;
+  border-color: var(--accent-border);
+}
+
+.add-column-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.add-column-confirm,
+.add-column-cancel {
+  font: inherit;
+  font-size: 14px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-h);
+}
+
+.add-column-confirm {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}

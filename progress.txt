@@ -6,6 +6,8 @@ Started: 2026년  7월  2일 목요일 18시 06분 04초 KST
 - Vite's latest scaffold (`npm create vite@latest -- --template react-ts`) now defaults to `oxlint` instead of ESLint and has no `.eslintrc`. Since the PRD explicitly requires ESLint, the oxlint devDependency/config was removed and replaced with a standard flat `eslint.config.js` (typescript-eslint + eslint-plugin-react-hooks + eslint-plugin-react-refresh).
 - When scaffolding into a non-empty repo root (this repo already had CLAUDE.md, README.md, LICENSE, prd.json, etc.), scaffold into a throwaway temp dir (`/tmp/...`) with `npm create vite@latest <tmp-dir> -- --template react-ts`, then copy only the generated app files (`src/`, `public/`, `index.html`, `vite.config.ts`, `tsconfig*.json`, `package.json`) into the repo root instead of running the scaffolder in place.
 - Quality gate for this project: `npm run lint` (eslint) and `npm run build` (`tsc -b && vite build`) must both pass before committing. `npm run dev` was smoke-tested with `nohup ... & curl localhost:PORT` then killed, since there's no test runner yet.
+- Single source of truth for board state is `useState<ColumnData[]>` in `App.tsx`, passed down to `Board`/`Column` as props with handler callbacks (e.g. `onAddColumn`). New mutations (add card, move card, persist) should extend this same top-down state + handler-prop pattern rather than adding local state in child components. New entity ids use `crypto.randomUUID()` (global, no import).
+- Inline "add" UI pattern: a component that toggles between a plain button and a `<form>` with a controlled text input + submit/cancel buttons, ignoring empty/whitespace-only submissions (see `src/components/AddColumnForm.tsx`). Reuse this shape for other inline-add UIs (e.g. add-card).
 
 ## 2026-07-02 18:20 KST - US-001
 - Implemented: React + TypeScript + Vite project scaffold with ESLint configured.
@@ -24,4 +26,14 @@ Started: 2026년  7월  2일 목요일 18시 06분 04초 KST
 - **Learnings for future iterations:**
   - See "Codebase Patterns" above for the data model and component structure now in place.
   - Verified in browser via playwright-cli: ran `npm run dev -- --port 5183 --strictPort` in background, `playwright-cli open`/`snapshot`/`screenshot`, confirmed 3 columns in correct order with count "0", no console errors (only the standard React DevTools info log). Screenshot + snapshot artifacts were cleaned up (`.playwright-cli/`) after verification, and the dev server process was killed.
+---
+
+## 2026-07-02 18:45 KST - US-003
+- Implemented: "컬럼 추가" button/form at the right end of the board. Clicking it reveals a text input with 추가/취소 buttons; submitting a non-empty (trimmed) title appends a new column to the end of the board via a state update lifted into App.tsx; empty/whitespace-only titles are ignored (early return, form stays open).
+- Files changed: src/App.tsx (lifted `columns` to `useState`, added `handleAddColumn` using `crypto.randomUUID()` for new column ids), src/components/Board.tsx (added `onAddColumn` prop, renders `AddColumnForm` after the mapped columns), src/components/AddColumnForm.tsx (new), src/components/AddColumnForm.css (new)
+- **Learnings for future iterations:**
+  - Column/card state now lives in `App.tsx` as `useState<ColumnData[]>`, initialized from `DEFAULT_COLUMNS`. Future stories (US-004 add card, US-005 drag-and-drop, US-006 localStorage) should keep the single source of truth in `App.tsx` and pass down handlers as props, rather than introducing separate state in `Board`/`Column`.
+  - Pattern for inline "add" UI: a component that toggles between a plain button and a `<form>` with a controlled input + submit/cancel buttons (see `AddColumnForm.tsx`). Reuse this same toggle-button-to-form pattern for the US-004 "카드 추가" UI inside `Column.tsx` for consistency.
+  - `crypto.randomUUID()` (global, no import needed) is used for generating new entity ids; keep using it for new cards too.
+  - Verified in browser via playwright-cli on port 5183: opened the app, clicked "+ 컬럼 추가", filled "Review", clicked "추가" — new "Review" column appeared at the rightmost position with count 0. Then reopened the form and submitted with an empty title — no column was added, form remained open. No console errors. Artifacts and dev server cleaned up after.
 ---
