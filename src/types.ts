@@ -8,3 +8,9 @@ export interface ColumnData {
   title: string
   cards: CardData[]
 }
+
+export interface BoardData {
+  id: string
+  title: string
+  columns: ColumnData[]
+}

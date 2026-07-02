@@ -1,16 +1,47 @@
 import { useEffect, useState } from 'react'
 import Board from './components/Board'
-import { loadBoard, saveBoard } from './storage'
-import type { CardData, ColumnData } from './types'
+import {
+  loadBoards,
+  loadCurrentBoardId,
+  saveBoards,
+  saveCurrentBoardId,
+} from './storage'
+import type { BoardData, CardData, ColumnData } from './types'
 import './App.css'
 
 function App() {
-  const [columns, setColumns] = useState<ColumnData[]>(() => loadBoard())
+  const [boards, setBoards] = useState<BoardData[]>(() => loadBoards())
+  const [currentBoardId] = useState<string>(() => {
+    const savedId = loadCurrentBoardId()
+    const availableBoards = loadBoards()
+    if (savedId && availableBoards.some((board) => board.id === savedId)) {
+      return savedId
+    }
+    return availableBoards[0].id
+  })
   const [draggingCardId, setDraggingCardId] = useState<string | null>(null)
 
   useEffect(() => {
-    saveBoard(columns)
-  }, [columns])
+    saveBoards(boards)
+  }, [boards])
+
+  useEffect(() => {
+    saveCurrentBoardId(currentBoardId)
+  }, [currentBoardId])
+
+  const currentBoard = boards.find((board) => board.id === currentBoardId) ?? boards[0]
+
+  function updateCurrentBoardColumns(
+    updater: (columns: ColumnData[]) => ColumnData[],
+  ) {
+    setBoards((prev) =>
+      prev.map((board) =>
+        board.id === currentBoard.id
+          ? { ...board, columns: updater(board.columns) }
+          : board,
+      ),
+    )
+  }
 
   function handleAddColumn(title: string) {
     const newColumn: ColumnData = {
@@ -18,7 +49,7 @@ function App() {
       title,
       cards: [],
     }
-    setColumns((prev) => [...prev, newColumn])
+    updateCurrentBoardColumns((columns) => [...columns, newColumn])
   }
 
   function handleAddCard(columnId: string, title: string) {
@@ -26,8 +57,8 @@ function App() {
       id: crypto.randomUUID(),
       title,
     }
-    setColumns((prev) =>
-      prev.map((column) =>
+    updateCurrentBoardColumns((columns) =>
+      columns.map((column) =>
         column.id === columnId
           ? { ...column, cards: [...column.cards, newCard] }
           : column,
@@ -41,14 +72,14 @@ function App() {
     targetColumnId: string,
     targetIndex: number,
   ) {
-    setColumns((prev) => {
-      const sourceColumn = prev.find((column) => column.id === sourceColumnId)
+    updateCurrentBoardColumns((columns) => {
+      const sourceColumn = columns.find((column) => column.id === sourceColumnId)
       const card = sourceColumn?.cards.find((c) => c.id === cardId)
       if (!card) {
-        return prev
+        return columns
       }
 
-      return prev.map((column) => {
+      return columns.map((column) => {
         if (column.id === sourceColumnId && column.id === targetColumnId) {
           const currentIndex = column.cards.findIndex((c) => c.id === cardId)
           const withoutCard = column.cards.filter((c) => c.id !== cardId)
@@ -84,10 +115,10 @@ function App() {
   return (
     <div className="app">
       <header className="app-header">
-        <h1>Kanban Board</h1>
+        <h1>{currentBoard.title}</h1>
       </header>
       <Board
-        columns={columns}
+        columns={currentBoard.columns}
         draggingCardId={draggingCardId}
         onAddColumn={handleAddColumn}
         onAddCard={handleAddCard}
