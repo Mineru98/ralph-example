@@ -10,6 +10,7 @@ interface CardProps {
   onDragEnd: () => void
   onDragOver: (event: DragEvent<HTMLDivElement>) => void
   onEdit: (title: string, description: string) => void
+  onDelete: () => void
 }
 
 function Card({
@@ -19,6 +20,7 @@ function Card({
   onDragEnd,
   onDragOver,
   onEdit,
+  onDelete,
 }: CardProps) {
   const [isEditing, setIsEditing] = useState(false)
   const [draftTitle, setDraftTitle] = useState(card.title)
@@ -92,7 +94,22 @@ function Card({
       onDragEnd={onDragEnd}
       onDragOver={onDragOver}
     >
-      <p className="card-title">{card.title}</p>
+      <div className="card-header-row">
+        <p className="card-title">{card.title}</p>
+        <button
+          type="button"
+          className="card-delete-button"
+          onClick={(event) => {
+            event.stopPropagation()
+            const confirmed = window.confirm('이 카드를 삭제할까요?')
+            if (confirmed) {
+              onDelete()
+            }
+          }}
+        >
+          ×
+        </button>
+      </div>
       {card.description && <p className="card-description">{card.description}</p>}
     </div>
   )

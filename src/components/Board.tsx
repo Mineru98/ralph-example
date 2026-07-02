@@ -17,6 +17,7 @@ interface BoardProps {
   onCardDragStart: (cardId: string) => void
   onCardDragEnd: () => void
   onEditCard: (columnId: string, cardId: string, title: string, description: string) => void
+  onDeleteCard: (columnId: string, cardId: string) => void
 }
 
 function Board({
@@ -28,6 +29,7 @@ function Board({
   onCardDragStart,
   onCardDragEnd,
   onEditCard,
+  onDeleteCard,
 }: BoardProps) {
   return (
     <div className="board">
@@ -41,6 +43,7 @@ function Board({
           onCardDragStart={onCardDragStart}
           onCardDragEnd={onCardDragEnd}
           onEditCard={onEditCard}
+          onDeleteCard={onDeleteCard}
         />
       ))}
       <AddColumnForm onAdd={onAddColumn} />

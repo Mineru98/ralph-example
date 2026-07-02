@@ -18,6 +18,30 @@
   word-break: break-word;
 }
 
+.card-header-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.card-delete-button {
+  font-size: 15px;
+  line-height: 1;
+  color: var(--text);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.card-delete-button:hover {
+  color: #e5484d;
+  background: var(--count-bg);
+}
+
 .card-description {
   margin: 6px 0 0;
   font-size: 13px;
