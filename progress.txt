@@ -14,4 +14,14 @@ Started: 2026년  7월  2일 목요일 18시 06분 04초 KST
   - See "Codebase Patterns" above for the oxlint-vs-eslint and scaffold-into-tmp-dir notes.
   - `npm run build` runs `tsc -b` first, so any TypeScript error blocks the build — use this as the typecheck gate for future stories instead of a separate `tsc --noEmit` script.
   - No test runner is configured yet; future stories relying on automated tests will need to add one (e.g., Vitest) if required by acceptance criteria.
+- Data model: `src/types.ts` defines `CardData { id, title }` and `ColumnData { id, title, cards: CardData[] }`. `src/data/defaultColumns.ts` exports `DEFAULT_COLUMNS` (To Do / In Progress / Done, all empty). Future stories that add columns/cards or wire up localStorage should build on this shape rather than inventing a new one.
+- `Board` (src/components/Board.tsx) renders a horizontal flex row of `Column` (src/components/Column.tsx) components; each column header shows title + `cards.length` as the count badge. Column body is `.column-cards`, currently empty — this is where card rendering (US-004) should be added.
+---
+
+## 2026-07-02 18:32 KST - US-002
+- Implemented: Default kanban board with "To Do", "In Progress", "Done" columns displayed horizontally, each showing title and card count (0).
+- Files changed: src/types.ts (new), src/data/defaultColumns.ts (new), src/components/Board.tsx (new), src/components/Board.css (new), src/components/Column.tsx (new), src/components/Column.css (new), src/App.tsx, src/App.css, src/index.css, index.html (title), removed unused Vite scaffold assets (src/assets/hero.png, react.svg, vite.svg, public/icons.svg)
+- **Learnings for future iterations:**
+  - See "Codebase Patterns" above for the data model and component structure now in place.
+  - Verified in browser via playwright-cli: ran `npm run dev -- --port 5183 --strictPort` in background, `playwright-cli open`/`snapshot`/`screenshot`, confirmed 3 columns in correct order with count "0", no console errors (only the standard React DevTools info log). Screenshot + snapshot artifacts were cleaned up (`.playwright-cli/`) after verification, and the dev server process was killed.
 ---
