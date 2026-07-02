@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import Board from './components/Board'
+import BoardHeader from './components/BoardHeader'
 import BoardSwitcher from './components/BoardSwitcher'
 import {
   createBoard,
@@ -124,6 +125,24 @@ function App() {
     setCurrentBoardId(newBoard.id)
   }
 
+  function handleRenameBoard(title: string) {
+    setBoards((prev) =>
+      prev.map((board) => (board.id === currentBoard.id ? { ...board, title } : board)),
+    )
+  }
+
+  function handleDeleteBoard() {
+    const remaining = boards.filter((board) => board.id !== currentBoard.id)
+    if (remaining.length > 0) {
+      setBoards(remaining)
+      setCurrentBoardId(remaining[0].id)
+      return
+    }
+    const fallback = createBoard('내 보드')
+    setBoards([fallback])
+    setCurrentBoardId(fallback.id)
+  }
+
   return (
     <div className="app">
       <header className="app-header">
@@ -133,7 +152,11 @@ function App() {
           onSelectBoard={handleSelectBoard}
           onAddBoard={handleAddBoard}
         />
-        <h1>{currentBoard.title}</h1>
+        <BoardHeader
+          title={currentBoard.title}
+          onRename={handleRenameBoard}
+          onDelete={handleDeleteBoard}
+        />
       </header>
       <Board
         columns={currentBoard.columns}

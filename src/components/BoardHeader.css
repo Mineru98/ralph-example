@@ -1,0 +1,60 @@
+.board-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+}
+
+.board-title {
+  cursor: text;
+}
+
+.board-title:hover {
+  color: var(--accent);
+}
+
+.board-title-input {
+  font: inherit;
+  font-size: 56px;
+  letter-spacing: -1.68px;
+  font-family: var(--heading);
+  font-weight: 500;
+  color: var(--text-h);
+  border: 1px solid var(--accent-border);
+  border-radius: 8px;
+  padding: 0 8px;
+  margin: 32px 0;
+  background: var(--bg);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 480px;
+}
+
+.board-title-input:focus {
+  outline: none;
+}
+
+@media (max-width: 1024px) {
+  .board-title-input {
+    font-size: 36px;
+    margin: 20px 0;
+  }
+}
+
+.board-delete-button {
+  font: inherit;
+  font-size: 14px;
+  padding: 6px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.board-delete-button:hover {
+  border-color: #e5484d;
+  color: #e5484d;
+}
